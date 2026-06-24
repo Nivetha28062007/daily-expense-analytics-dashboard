@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Expense Analytical Dashboard</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f6f9;
+}
+
+header{
+background:#1e3a8a;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+nav{
+background:#2563eb;
+padding:15px;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+.page{
+padding:25px;
+min-height:100vh;
+}
+
+.card-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+margin-top:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.card h2{
+color:#2563eb;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+background:white;
+}
+
+table th,table td{
+border:1px solid #ddd;
+padding:12px;
+text-align:center;
+}
+
+table th{
+background:#2563eb;
+color:white;
+}
+
+input,select{
+padding:10px;
+margin:5px;
+width:200px;
+}
+
+button{
+padding:10px 20px;
+background:#2563eb;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:5px;
+}
+
+.chart{
+height:300px;
+background:white;
+margin-top:20px;
+padding:20px;
+border-radius:10px;
+}
+
+.bar{
+height:30px;
+margin:10px 0;
+color:white;
+padding-left:10px;
+line-height:30px;
+}
+
+.food{background:green;}
+.travel{background:orange;}
+.shopping{background:red;}
+.other{background:purple;}
+
+footer{
+background:#1e3a8a;
+color:white;
+text-align:center;
+padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Daily Expense Analytical Dashboard</h1>
+<h3>User : Nivetha</h3>
+</header>
+
+<nav>
+<a href="#page1">Dashboard</a>
+<a href="#page2">Add Expense</a>
+<a href="#page3">Reports</a>
+<a href="#page4">Analytics</a>
+<a href="#page5">Profile</a>
+</nav>
+
+<!-- PAGE 1 -->
+<section class="page" id="page1">
+<h1>Dashboard Overview</h1>
+
+<div class="card-container">
+
+<div class="card">
+<h2>Total Income</h2>
+<h1>₹10000</h1>
+</div>
+
+<div class="card">
+<h2>Total Expense</h2>
+<h1 id="expense">₹0</h1>
+</div>
+
+<div class="card">
+<h2>Balance</h2>
+<h1 id="balance">₹10000</h1>
+</div>
+
+</div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+<h1>Add Daily Expense</h1>
+
+<input type="text" id="item" placeholder="Expense Name">
+
+<select id="category">
+<option>Food</option>
+<option>Travel</option>
+<option>Shopping</option>
+<option>Other</option>
+</select>
+
+<input type="number" id="amount" placeholder="Amount">
+
+<button onclick="addExpense()">Add Expense</button>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Category</th>
+<th>Amount</th>
+</tr>
+</thead>
+
+<tbody id="expenseTable">
+
+</tbody>
+</table>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+<h1>Expense Report</h1>
+
+<div class="card-container">
+
+<div class="card">
+<h2>Food Expense</h2>
+<h1 id="foodTotal">₹0</h1>
+</div>
+
+<div class="card">
+<h2>Travel Expense</h2>
+<h1 id="travelTotal">₹0</h1>
+</div>
+
+<div class="card">
+<h2>Shopping Expense</h2>
+<h1 id="shoppingTotal">₹0</h1>
+</div>
+
+<div class="card">
+<h2>Other Expense</h2>
+<h1 id="otherTotal">₹0</h1>
+</div>
+
+</div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="page4">
+<h1>Analytics</h1>
+
+<div class="chart">
+
+<div class="bar food" id="foodBar">
+Food ₹0
+</div>
+
+<div class="bar travel" id="travelBar">
+Travel ₹0
+</div>
+
+<div class="bar shopping" id="shoppingBar">
+Shopping ₹0
+</div>
+
+<div class="bar other" id="otherBar">
+Other ₹0
+</div>
+
+</div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="page5">
+<h1>User Profile</h1>
+
+<div class="card-container">
+
+<div class="card">
+<h2>Name</h2>
+<p>Nivetha</p>
+</div>
+
+<div class="card">
+<h2>Monthly Income</h2>
+<p>₹10000</p>
+</div>
+
+<div class="card">
+<h2>Account Type</h2>
+<p>Personal Finance User</p>
+</div>
+
+<div class="card">
+<h2>Status</h2>
+<p>Active</p>
+</div>
+
+</div>
+</section>
+
+<footer>
+<h3>Daily Expense Dashboard Project</h3>
+</footer>
+
+<script>
+
+let income=10000;
+let totalExpense=0;
+
+let food=0;
+let travel=0;
+let shopping=0;
+let other=0;
+
+function addExpense(){
+
+let item=document.getElementById("item").value;
+let category=document.getElementById("category").value;
+let amount=parseInt(document.getElementById("amount").value);
+
+if(item=="" || isNaN(amount)){
+alert("Enter valid details");
+return;
+}
+
+let row=`
+<tr>
+<td>${item}</td>
+<td>${category}</td>
+<td>₹${amount}</td>
+</tr>
+`;
+
+document.getElementById("expenseTable").innerHTML+=row;
+
+totalExpense+=amount;
+
+document.getElementById("expense").innerHTML="₹"+totalExpense;
+document.getElementById("balance").innerHTML="₹"+(income-totalExpense);
+
+if(category=="Food") food+=amount;
+if(category=="Travel") travel+=amount;
+if(category=="Shopping") shopping+=amount;
+if(category=="Other") other+=amount;
+
+document.getElementById("foodTotal").innerHTML="₹"+food;
+document.getElementById("travelTotal").innerHTML="₹"+travel;
+document.getElementById("shoppingTotal").innerHTML="₹"+shopping;
+document.getElementById("otherTotal").innerHTML="₹"+other;
+
+document.getElementById("foodBar").style.width=food+"px";
+document.getElementById("travelBar").style.width=travel+"px";
+document.getElementById("shoppingBar").style.width=shopping+"px";
+document.getElementById("otherBar").style.width=other+"px";
+
+document.getElementById("foodBar").innerHTML="Food ₹"+food;
+document.getElementById("travelBar").innerHTML="Travel ₹"+travel;
+document.getElementById("shoppingBar").innerHTML="Shopping ₹"+shopping;
+document.getElementById("otherBar").innerHTML="Other ₹"+other;
+
+}
+
+</script>
+
+</body>
+</html>
